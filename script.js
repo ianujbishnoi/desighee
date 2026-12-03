@@ -28,20 +28,33 @@
   var variantNote = document.getElementById('variant-note');
   var selectedVariant = 'Cow Desi Ghee';
 
-  function buildWhatsAppUrl(packName, variantName) {
+  function buildWhatsAppUrl(packKey, variantName) {
+    var messages = {
+      '250g':
+        'Namaste Bishnoi Natural Ghee! I would like to order the 250g Trial Jar of pure ' +
+        variantName +
+        '. Please share delivery details for my location.',
+      '500g':
+        'Namaste Bishnoi Natural Ghee! I would like to order the 500g Family Jar of pure ' +
+        variantName +
+        '. Please share price and delivery details for my address.',
+      '1kg':
+        'Namaste Bishnoi Natural Ghee! I would like to order the 1kg Value Glass Jar of pure ' +
+        variantName +
+        '. Please confirm delivery and payment options for my area.'
+    };
     var message =
-      'Namaste Anuj & Ravi, I would like to book the ' +
-      packName +
-      ' of Pure ' +
-      variantName +
-      ' from Bishnoi Natural Ghee (Fatehabad, Haryana).';
+      messages[packKey] ||
+      'Namaste Bishnoi Natural Ghee! I would like to order pure ' +
+        variantName +
+        '. Please share availability, price, and delivery details for my address.';
     return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
   }
 
   function updatePackLinks() {
     packButtons.forEach(function (btn) {
-      var packName = btn.getAttribute('data-pack') || 'Desi Ghee Jar';
-      btn.setAttribute('href', buildWhatsAppUrl(packName, selectedVariant));
+      var packKey = btn.getAttribute('data-pack-key') || '';
+      btn.setAttribute('href', buildWhatsAppUrl(packKey, selectedVariant));
     });
 
     if (variantNote) {
